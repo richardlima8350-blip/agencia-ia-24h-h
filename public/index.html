@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agência 24h IA • Sites e Jogos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-slate-950">24h</div>
+        <div>
+          <h1 class="font-bold text-base leading-tight">Agência 24h IA</h1>
+          <p class="text-[11px] text-slate-400">Agente • Sites, Jogos & Área Dev</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs">
+          Créditos: <span id="creditValue" class="text-cyan-400 font-bold">875+</span>
+        </div>
+        <button onclick="openModal('plansModal')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold">
+          5 Planos
+        </button>
+        <button onclick="openModal('byokModal')" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+          API Própria
+        </button>
+        <div id="authArea" class="flex items-center gap-2">
+          <a href="/auth/google" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 text-xs font-semibold">G Google</a>
+          <a href="/auth/apple" class="px-3 py-1.5 rounded-lg bg-black border border-slate-700 text-white text-xs font-semibold"> Apple</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <button onclick="selectAgency('Agência Web 24h', 'site')" class="p-3 rounded-xl bg-slate-900 border border-indigo-500/50 text-left">
+        <div class="text-[10px] text-indigo-400 font-bold">AGÊNCIA 24H</div>
+        <div class="font-bold text-sm mt-0.5">Criar Sites</div>
+      </button>
+      <button onclick="selectAgency('Estúdio Games 24h', 'game')" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-left">
+        <div class="text-[10px] text-cyan-400 font-bold">AGÊNCIA 24H</div>
+        <div class="font-bold text-sm mt-0.5">Criar Jogos</div>
+      </button>
+      <button onclick="selectAgency('Agregador Multi-IA', 'site')" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-left">
+        <div class="text-[10px] text-emerald-400 font-bold">AGREGADOR</div>
+        <div class="font-bold text-sm mt-0.5">Modelos Pesados</div>
+      </button>
+      <button onclick="switchTab('code')" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-left">
+        <div class="text-[10px] text-amber-400 font-bold">ÁREA DEV</div>
+        <div class="font-bold text-sm mt-0.5">Editor HTML/JS</div>
+      </button>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm">Agente Autônomo</h2>
+          <span id="activeAgencyBadge" class="text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Agência Web 24h</span>
+        </div>
+
+        <select id="modeSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <option value="site">Site Completo / App Web</option>
+          <option value="game">Jogo Jogável (HTML5 Canvas)</option>
+        </select>
+
+        <select id="modelSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <option value="gemini|gemini-2.5-flash">Gemini 2.5 Flash (Rápido)</option>
+          <option value="gemini|gemini-2.5-pro">Gemini 2.5 Pro (Pesado)</option>
+          <option value="openai|gpt-4o">OpenAI GPT-4o (Pesado)</option>
+          <option value="openrouter|anthropic/claude-3.7-sonnet">Claude 3.7 Sonnet (OpenRouter)</option>
+          <option value="openrouter|deepseek/deepseek-r1">DeepSeek R1 (OpenRouter)</option>
+          <option value="groq|llama-3.3-70b-versatile">Llama 3.3 70B (Groq Grátis)</option>
+        </select>
+
+        <textarea id="promptInput" rows="4" placeholder="Descreva o site ou jogo que você quer criar..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm"></textarea>
+
+        <button id="generateBtn" onclick="runAgent()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 font-bold text-sm">
+          Executar Agente (-25 créditos ou BYOK)
+        </button>
+
+        <div id="agentLog" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 font-mono space-y-1">
+          <div>> Agente pronto 24h.</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+        <div class="px-3 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button onclick="switchTab('preview')" id="tabPreview" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold">Preview</button>
+            <button onclick="switchTab('code')" id="tabCode" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold">Área Dev</button>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="applyManualCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs">Atualizar</button>
+            <button onclick="downloadHtml()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-semibold">Baixar .HTML</button>
+          </div>
+        </div>
+
+        <iframe id="previewFrame" class="w-full min-h-[460px] lg:min-h-[560px] flex-1 bg-white" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+        <textarea id="codeEditor" class="hidden w-full min-h-[460px] lg:min-h-[560px] flex-1 bg-slate-950 text-emerald-300 font-mono text-xs p-3"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div id="plansModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full p-5 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold">5 Planos (875 até 2.2B créditos)</h3>
+        <button onclick="closeModal('plansModal')" class="text-slate-400">✕</button>
+      </div>
+      <div id="plansGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3"></div>
+    </div>
+  </div>
+
+  <div id="byokModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold">Chave API Própria (Grátis)</h3>
+        <button onclick="closeModal('byokModal')" class="text-slate-400">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Cole sua chave do Gemini, OpenAI, OpenRouter ou Groq. Não gasta créditos.</p>
+      <input id="byokInput" type="password" placeholder="AIza... ou sk-..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="clearByok()" class="px-3 py-2 rounded-lg bg-slate-800 text-xs">Limpar</button>
+        <button onclick="saveByok()" class="px-4 py-2 rounded-lg bg-emerald-600 text-xs font-bold">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentAgency = 'Agência Web 24h';
+    const previewFrame = document.getElementById('previewFrame');
+    const codeEditor = document.getElementById('codeEditor');
+
+    function renderCode(html) {
+      previewFrame.srcdoc = html;
+      codeEditor.value = html;
+    }
+
+    renderCode(`<!DOCTYPE html><html><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#0f172a;color:#fff;text-align:center;padding:20px"><div><h2>Agência 24h IA</h2><p>Descreva um site ou jogo acima e toque em Executar Agente.</p></div></body></html>`);
+
+    function selectAgency(name, mode) {
+      currentAgency = name;
+      document.getElementById('activeAgencyBadge').textContent = name;
+      document.getElementById('modeSelect').value = mode;
+    }
+
+    function switchTab(tab) {
+      if (tab === 'preview') {
+        previewFrame.classList.remove('hidden');
+        codeEditor.classList.add('hidden');
+        document.getElementById('tabPreview').className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold';
+        document.getElementById('tabCode').className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold';
+      } else {
+        previewFrame.classList.add('hidden');
+        codeEditor.classList.remove('hidden');
+        document.getElementById('tabCode').className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold';
+        document.getElementById('tabPreview').className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold';
+      }
+    }
+
+    function applyManualCode() { renderCode(codeEditor.value); }
+
+    function downloadHtml() {
+      const blob = new Blob([codeEditor.value], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'projeto-agencia-24h.html';
+      a.click();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function saveByok() {
+      localStorage.setItem('custom_api_key', document.getElementById('byokInput').value.trim());
+      closeModal('byokModal');
+      alert('Chave API salva!');
+    }
+
+    function clearByok() {
+      localStorage.removeItem('custom_api_key');
+      document.getElementById('byokInput').value = '';
+      closeModal('byokModal');
+    }
+
+    function addLog(msg) {
+      document.getElementById('agentLog').innerHTML += `<div>> ${msg}</div>`;
+    }
+
+    async function loadSession() {
+      const res = await fetch('/api/me');
+      const data = await res.json();
+
+      document.getElementById('plansGrid').innerHTML = Object.values(data.plans).map(p => `
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between gap-2">
+          <div>
+            <div class="text-xs text-indigo-400 font-bold">${p.name}</div>
+            <div class="text-base font-extrabold mt-1">${p.credits.toLocaleString('pt-BR')}</div>
+            <div class="text-[11px] text-emerald-400">${p.price}</div>
+          </div>
+          <button onclick="choosePlan('${p.id}')" class="w-full py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold">Ativar</button>
+        </div>
+      `).join('');
+
+      if (data.authenticated) {
+        document.getElementById('creditValue').textContent = data.user.credits.toLocaleString('pt-BR');
+        document.getElementById('authArea').innerHTML = `
+          <div class="flex items-center gap-2 bg-slate-800 px-2.5 py-1 rounded-lg text-xs">
+            <span class="text-emerald-400 font-bold">${data.user.provider.toUpperCase()}</span>
+            <span class="truncate max-w-[120px]">${data.user.email}</span>
+            <button onclick="logout()" class="text-rose-400">Sair</button>
+          </div>
+        `;
+      }
+      document.getElementById('byokInput').value = localStorage.getItem('custom_api_key') || '';
+    }
+
+    async function choosePlan(planId) {
+      const res = await fetch('/api/select-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error);
+      closeModal('plansModal');
+      loadSession();
+    }
+
+    async function logout() {
+      await fetch('/api/logout', { method: 'POST' });
+      location.reload();
+    }
+
+    async function runAgent() {
+      const prompt = document.getElementById('promptInput').value.trim();
+      if (!prompt) return alert('Descreva o que deseja criar.');
+
+      const mode = document.getElementById('modeSelect').value;
+      const [provider, model] = document.getElementById('modelSelect').value.split('|');
+      const customApiKey = localStorage.getItem('custom_api_key') || '';
+
+      const btn = document.getElementById('generateBtn');
+      btn.disabled = true;
+      btn.textContent = 'Agente trabalhando...';
+      document.getElementById('agentLog').innerHTML = '';
+      addLog(`Iniciando ${currentAgency}...`);
+      addLog(`Modelo: ${model}`);
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, mode, agency: currentAgency, provider, model, customApiKey })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        renderCode(data.html);
+        addLog('Pronto! Veja no Preview.');
+        if (typeof data.creditsRemaining === 'number') {
+          document.getElementById('creditValue').textContent = data.creditsRemaining.toLocaleString('pt-BR');
+        }
+      } catch (err) {
+        addLog(`ERRO: ${err.message}`);
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Executar Agente (-25 créditos ou BYOK)';
+      }
+    }
+
+    loadSession();
+  </script>
+</body>
+</html>
